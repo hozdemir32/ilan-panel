@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0f4c4a">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="İlan Takip">
+<link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
+<title>İlan Takip</title>
+<style>
+:root{--ink:#17302f;--mute:#5b706e;--paper:#f3f6f4;--line:#cfdad7;--accent:#0f6b66;--warn:#b45309;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--ink:#e6efed;--mute:#9db3b0;--paper:#0f1c1b;--line:#2b4543;--accent:#5cc7bf;--warn:#f0b35a;--card:#162827}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,system-ui,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:680px;margin:0 auto;padding:20px 16px 40px}
+h1{font:700 28px/1.2 Georgia,"Times New Roman",serif;margin:8px 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chips button{font:inherit;font-size:14px;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600}
+.chips button:focus-visible,a.go:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.item{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px;padding:14px 16px;margin:0 0 12px}
+.item.isp{border-left-color:var(--accent)}
+.item h2{font:700 18px/1.3 Georgia,serif;margin:0 0 4px}
+.meta{color:var(--mute);font-size:14px;margin:0 0 8px}
+.warn{color:var(--warn);font-weight:600;font-size:14px;margin:0 0 6px}
+.ek{white-space:pre-wrap;font-size:14px;margin:0 0 10px;color:var(--ink)}
+a.go{display:inline-block;padding:9px 16px;border-radius:6px;background:var(--accent);color:var(--paper);font-weight:600;text-decoration:none}
+.bos{padding:28px 4px;color:var(--mute)}
+</style></head><body><main>
+<h1>İlan Takip</h1>
+<p class="sub" id="son">Yükleniyor…</p>
+<div class="chips" id="chips"></div>
+<div id="liste"></div>
+<p class="sub">Başvurmadan önce resmi ilan metnini mutlaka kontrol edin.</p>
+</main>
+<script>
+var veri=null,sec="hepsi";
+var F={hepsi:function(){return true},isparta:function(i){return /ısparta/i.test(i.il)||/isparta/i.test(i.il)},lise:function(i){return /LİSE UYGUN/.test(i.etiket)},esube:function(i){return i.kaynak==="e-Şube"}};
+var AD={hepsi:"Hepsi",isparta:"Isparta",lise:"Lise uygun",esube:"e-Şube"};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function ciz(){
+ var kutu=document.getElementById("liste");kutu.textContent="";
+ var l=(veri.ilanlar||[]).filter(F[sec]);
+ if(!l.length){kutu.appendChild(el("p","bos","Bu süzgeçte ilan yok. Yeni ilan çıkınca burada görünür."));return}
+ l.forEach(function(i){
+  var k=el("article","item"+(F.isparta(i)?" isp":""));
+  k.appendChild(el("h2",null,i.baslik));
+  k.appendChild(el("p","meta",i.il+" · son başvuru "+(i.son||"?")+" · "+i.kaynak));
+  if(/İKAMET İFADESİ/.test(i.ek||""))k.appendChild(el("p","warn","İkamet ifadesi geçiyor, ilanı kontrol edin"));
+  if(i.ek)k.appendChild(el("p","ek",i.ek.replace(/⚠[^\n]*\n/,"")));
+  var a=el("a","go","İlanı aç");a.href=i.link;a.target="_blank";a.rel="noopener";k.appendChild(a);
+  kutu.appendChild(k)})}
+function chips(){
+ var c=document.getElementById("chips");c.textContent="";
+ Object.keys(AD).forEach(function(k){var b=el("button",null,AD[k]+" ("+(veri.ilanlar||[]).filter(F[k]).length+")");
+  b.setAttribute("aria-pressed",k===sec);b.onclick=function(){sec=k;chips();ciz()};c.appendChild(b)})}
+fetch("ilanlar.json?"+Date.now()).then(function(r){return r.json()}).then(function(v){
+ veri=v;document.getElementById("son").textContent="Son tarama: "+v.guncelleme+(v.ozet?" · "+v.ozet:"");chips();ciz()
+}).catch(function(){document.getElementById("son").textContent="Veri yüklenemedi. Biraz sonra yeniden deneyin."});
+</script></body></html>
