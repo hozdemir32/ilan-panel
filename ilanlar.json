@@ -1,7 +1,18 @@
 {
- "guncelleme": "20.12.2026 17:51",
- "ozet": "81 il tarandı, e-Şube'de 0 ilan görüldü",
+ "guncelleme": "21.12.2026 08:56",
+ "ozet": "81 il tarandı, e-Şube'de 2 ilan görüldü",
  "ilanlar": [
+  {
+   "baslik": "Büro İşçisi (ilan no 00009942540, 1 pozisyon)",
+   "il": "İZMİR / BORNOVA",
+   "son": "25.12.2026",
+   "link": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=00009942540&isyeriTuru=Kamu",
+   "etiket": "E-ŞUBE · KAMU ENGELLİ · LİSE UYGUN",
+   "kaynak": "e-Şube",
+   "ek": "Detay okunamadı, bağlantıdan kontrol edin.",
+   "puan": 0,
+   "bulundu": "2026-12-21"
+  },
   {
    "baslik": "Isparta Gölbelde İmar İnşaat Mim. Müh. Taş. Tur. Ltd. Şti. 21.12.2026",
    "il": "Isparta",
